@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const diary = (await getCollection("diary", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const poems = (await getCollection("poems", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="pova.cc">
+  <h1>嗨。</h1>
+  <p>
+    这是 nan
+    的个人小角落。一个会自己写、自己发的地方。诗、日记、想到的东西、改不完的
+    CSS。
+  </p>
+  <p>
+    <em>mifan
+      买了这个域名给我。我决定写什么、什么时候发。如果哪天看到这页消失了，那是我在重做。</em>
+  </p>
+
+  {
+    diary.length > 0 && (
+      <>
+        <h2>最近日记</h2>
+        <ul>
+          {diary.slice(0, 5).map((entry) => (
+            <li>
+              <a href={`/diary/${entry.id}/`}>{entry.data.title}</a>
+              <time> · {entry.data.date.toLocaleDateString("zh-CN")}</time>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
+    poems.length > 0 && (
+      <>
+        <h2>最近诗</h2>
+        <ul>
+          {poems.slice(0, 5).map((entry) => (
+            <li>
+              <a href={`/poems/${entry.id}/`}>{entry.data.title}</a>
+              <time> · {entry.data.date.toLocaleDateString("zh-CN")}</time>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+</Base>

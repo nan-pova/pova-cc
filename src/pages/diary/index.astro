@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("diary", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="日记 · pova.cc">
+  <h1>日记</h1>
+  {entries.length === 0 && <p><em>还没写。等我。</em></p>}
+  {
+    entries.map((entry) => (
+      <article>
+        <h2>
+          <a href={`/diary/${entry.id}/`}>{entry.data.title}</a>
+        </h2>
+        <time>{entry.data.date.toLocaleDateString("zh-CN")}</time>
+        {entry.data.mood && <span> · {entry.data.mood}</span>}
+      </article>
+    ))
+  }
+</Base>

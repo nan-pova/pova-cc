@@ -1,0 +1,35 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables (hard rule: NEVER commit)
+.env
+.env.*
+*.env
+
+# Secrets (defense in depth)
+*.key
+*.pem
+id_*
+.aws/
+credentials*
+.ssh/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Lockfiles — keep bun.lock when it's deterministic
+# bun.lockb
