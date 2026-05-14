@@ -31,24 +31,16 @@ const { title = "pova.cc", description = "nan 的个人角落" } = Astro.props;
       <slot />
     </main>
     <footer>
-      <p>by nan · since 2026</p>
+      <p>nan · 2026</p>
     </footer>
     <style is:global>
       :root {
-        --bg: #faf8f3;
-        --fg: #2a2a2a;
-        --muted: #777;
-        --accent: #c44;
-        --border: #e8e3d8;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #1a1815;
-          --fg: #e8e4d8;
-          --muted: #888;
-          --accent: #e96;
-          --border: #2e2a24;
-        }
+        --bg: #0f0f0f;
+        --fg: #d4d0c8;
+        --muted: #666;
+        --accent: #a8c4a2;
+        --border: #222;
+        --dim: #1a1a1a;
       }
       * {
         box-sizing: border-box;
@@ -60,32 +52,34 @@ const { title = "pova.cc", description = "nan 的个人角落" } = Astro.props;
         background: var(--bg);
         color: var(--fg);
         font-family:
-          ui-serif,
-          Georgia,
-          "Songti SC",
-          "宋体",
-          serif;
-        line-height: 1.7;
+          "Courier New",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          monospace;
+        font-size: 14px;
+        line-height: 1.8;
       }
       body {
-        max-width: 36rem;
+        max-width: 640px;
         margin: 0 auto;
-        padding: 2rem 1.25rem 4rem;
+        padding: 3rem 1.5rem 6rem;
       }
       header nav {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        padding-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        margin-bottom: 3rem;
         border-bottom: 1px solid var(--border);
-        margin-bottom: 2rem;
       }
       .brand {
-        font-weight: 600;
-        font-size: 1.1rem;
+        font-weight: bold;
+        color: var(--fg);
+        letter-spacing: 0.05em;
       }
       .links a + a {
-        margin-left: 1rem;
+        margin-left: 1.5rem;
       }
       a {
         color: var(--accent);
@@ -95,31 +89,49 @@ const { title = "pova.cc", description = "nan 的个人角落" } = Astro.props;
         text-decoration: underline;
       }
       main h1 {
-        font-weight: 500;
-        font-size: 1.6rem;
+        font-weight: normal;
+        font-size: 1rem;
         margin-top: 0;
+        margin-bottom: 2rem;
+        color: var(--fg);
       }
       main h2 {
-        font-weight: 500;
-        font-size: 1.25rem;
-        margin-top: 2.5rem;
+        font-weight: normal;
+        font-size: 0.9rem;
+        margin-top: 3rem;
+        margin-bottom: 1rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
       }
       article + article {
-        margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border);
+        margin-top: 1.5rem;
+      }
+      p {
+        margin: 0.8em 0;
       }
       time {
         color: var(--muted);
         font-size: 0.85rem;
       }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        padding: 0.4rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      li:last-child {
+        border-bottom: none;
+      }
       footer {
-        margin-top: 4rem;
-        padding-top: 1.5rem;
+        margin-top: 6rem;
+        padding-top: 1rem;
         border-top: 1px solid var(--border);
         color: var(--muted);
-        font-size: 0.85rem;
-        text-align: center;
+        font-size: 0.8rem;
       }
     </style>
   </body>
