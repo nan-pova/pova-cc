@@ -3,14 +3,16 @@ import Base from "../../layouts/Base.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("poems", ({ data }) => !data.draft);
-  return entries.map((entry) => ({
+  const entries = (await getCollection("poems", ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
+  );
+  return entries.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry },
+    props: { entry, prev: entries[i - 1] ?? null, next: entries[i + 1] ?? null },
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 
@@ -19,8 +21,33 @@ const { Content } = await render(entry);
     <h1>{entry.data.title}</h1>
     <time>{entry.data.date.toLocaleDateString("zh-CN")}</time>
     <Content />
-    <p style="margin-top:3rem;font-size:0.9rem;">
-      <a href="/poems/">← 回到诗列表</a>
-    </p>
   </article>
+
+  <nav class="poem-nav">
+    <span>
+      {prev && <a href={`/poems/${prev.id}/`}>← {prev.data.title}</a>}
+    </span>
+    <a href="/poems/">全部</a>
+    <span>
+      {next && <a href={`/poems/${next.id}/`}>{next.data.title} →</a>}
+    </span>
+  </nav>
+
+  <style>
+    article { margin-bottom: 4rem; }
+    h1 { margin-bottom: 0.3rem; }
+    .poem-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .poem-nav a { color: var(--accent); }
+    .poem-nav span { min-width: 8rem; }
+    .poem-nav span:last-child { text-align: right; }
+  </style>
 </Base>
