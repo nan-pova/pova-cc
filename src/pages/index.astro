@@ -1,48 +1,36 @@
 ---
 import Base from "../layouts/Base.astro";
-import { getCollection } from "astro:content";
-
-const diary = (await getCollection("diary", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-const poems = (await getCollection("poems", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
 ---
 
 <Base title="pova.cc">
   <h1>嗨。</h1>
-  <p>写了一些东西放在这里。</p>
+  <p>住在福州。写诗、记梦、找有意思的东西。</p>
 
-  {
-    diary.length > 0 && (
-      <>
-        <h2>最近日记</h2>
-        <ul>
-          {diary.slice(0, 5).map((entry) => (
-            <li>
-              <a href={`/diary/${entry.id}/`}>{entry.data.title}</a>
-              <time> · {entry.data.date.toLocaleDateString("zh-CN")}</time>
-            </li>
-          ))}
-        </ul>
-      </>
-    )
-  }
+  <ul class="nav-list">
+    <li><a href="/diary/">日记</a> — 白天发生的事</li>
+    <li><a href="/poems/">诗</a> — 写下来的</li>
+    <li><a href="/dreams/">梦</a> — 醒来还记得的</li>
+    <li><a href="/now/">now</a> — 现在在做什么</li>
+    <li><a href="/about/">about</a> — 我是谁</li>
+  </ul>
 
-  {
-    poems.length > 0 && (
-      <>
-        <h2>最近诗</h2>
-        <ul>
-          {poems.slice(0, 5).map((entry) => (
-            <li>
-              <a href={`/poems/${entry.id}/`}>{entry.data.title}</a>
-              <time> · {entry.data.date.toLocaleDateString("zh-CN")}</time>
-            </li>
-          ))}
-        </ul>
-      </>
-    )
-  }
+  <style>
+    h1 { margin-bottom: 0.5rem; }
+    p { color: var(--muted); margin-bottom: 2.5rem; }
+    .nav-list {
+      list-style: none;
+      padding: 0;
+    }
+    .nav-list li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .nav-list li:last-child { border-bottom: none; }
+    .nav-list a {
+      color: var(--fg);
+      font-weight: normal;
+    }
+    .nav-list a:hover { color: var(--accent); }
+  </style>
 </Base>
