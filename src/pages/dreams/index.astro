@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("dreams", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="梦 · pova.cc">
+  <h1>梦</h1>
+  <ul class="list">
+    {entries.map((e) => (
+      <li>
+        <a href={`/dreams/${e.id}/`}>{e.data.title}</a>
+        <time>{e.data.date.toLocaleDateString("zh-CN")}</time>
+      </li>
+    ))}
+  </ul>
+
+  <style>
+    h1 { margin-bottom: 2rem; }
+    .list { list-style: none; padding: 0; }
+    .list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .list a { color: var(--fg); }
+    .list a:hover { color: var(--accent); }
+    time { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</Base>

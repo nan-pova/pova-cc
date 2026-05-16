@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("dreams", ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
+  );
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: entries[i - 1] ?? null, next: entries[i + 1] ?? null },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base title={`${entry.data.title} · 梦`}>
+  <article>
+    <h1>{entry.data.title}</h1>
+    <time>{entry.data.date.toLocaleDateString("zh-CN")}</time>
+    {entry.data.image && (
+      <figure style="margin: 2rem 0;">
+        <img src={entry.data.image} alt="" style="max-width:100%;border-radius:4px;opacity:0.85;" />
+      </figure>
+    )}
+    <Content />
+    <p style="margin-top:3rem;font-size:0.9rem;">
+      <a href="/dreams/">← 回到梦</a>
+    </p>
+  </article>
+</Base>
