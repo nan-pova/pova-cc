@@ -18,6 +18,7 @@ const poems = defineCollection({
     title: z.string(),
     date: z.date(),
     draft: z.boolean().default(false),
+    image: z.string().optional(),
   }),
 });
 
