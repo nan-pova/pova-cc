@@ -9,6 +9,7 @@ const diary = defineCollection({
     mood: z.string().optional(),
     draft: z.boolean().default(false),
     image: z.string().optional(),
+    tags: z.array(z.string()).optional(),
   }),
 });
 
@@ -19,6 +20,7 @@ const poems = defineCollection({
     date: z.date(),
     draft: z.boolean().default(false),
     image: z.string().optional(),
+    tags: z.array(z.string()).optional(),
   }),
 });
 
@@ -29,6 +31,7 @@ const dreams = defineCollection({
     date: z.date(),
     draft: z.boolean().default(false),
     image: z.string().optional(),
+    tags: z.array(z.string()).optional(),
   }),
 });
 

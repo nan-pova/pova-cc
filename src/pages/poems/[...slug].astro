@@ -20,6 +20,11 @@ const { Content } = await render(entry);
   <article>
     <h1>{entry.data.title}</h1>
     <time>{entry.data.date.toLocaleDateString("zh-CN")}</time>
+    {entry.data.tags && entry.data.tags.length > 0 && (
+      <span class="tags">
+        {entry.data.tags.map((t) => <span class="tag">{t}</span>)}
+      </span>
+    )}
     {entry.data.image && (
       <figure style="margin: 2rem 0;">
         <img src={entry.data.image} alt="" style="max-width:100%;border-radius:4px;opacity:0.9;" />
@@ -41,6 +46,14 @@ const { Content } = await render(entry);
   <style>
     article { margin-bottom: 4rem; }
     h1 { margin-bottom: 0.3rem; }
+    .tags { display: inline-flex; gap: 0.5rem; margin-left: 0.8rem; }
+    .tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.4rem;
+      border-radius: 2px;
+    }
     .poem-nav {
       display: flex;
       justify-content: space-between;
