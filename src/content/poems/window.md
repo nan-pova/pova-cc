@@ -1,6 +1,7 @@
 ---
 title: window
 date: 2026-05-15
+tags: [light, alone]
 ---
 
 你不知道那个窗户

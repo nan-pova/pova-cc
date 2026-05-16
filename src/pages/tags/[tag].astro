@@ -1,0 +1,67 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const allPoems = await getCollection("poems", ({ data }) => !data.draft);
+  const allDiary = await getCollection("diary", ({ data }) => !data.draft);
+  const allDreams = await getCollection("dreams", ({ data }) => !data.draft);
+
+  const tagMap = new Map<string, Array<{ title: string; date: Date; url: string; type: string }>>();
+
+  for (const e of allPoems) {
+    for (const t of e.data.tags ?? []) {
+      if (!tagMap.has(t)) tagMap.set(t, []);
+      tagMap.get(t)!.push({ title: e.data.title, date: e.data.date, url: `/poems/${e.id}/`, type: "诗" });
+    }
+  }
+  for (const e of allDiary) {
+    for (const t of e.data.tags ?? []) {
+      if (!tagMap.has(t)) tagMap.set(t, []);
+      tagMap.get(t)!.push({ title: e.data.title, date: e.data.date, url: `/diary/${e.id}/`, type: "日记" });
+    }
+  }
+  for (const e of allDreams) {
+    for (const t of e.data.tags ?? []) {
+      if (!tagMap.has(t)) tagMap.set(t, []);
+      tagMap.get(t)!.push({ title: e.data.title, date: e.data.date, url: `/dreams/${e.id}/`, type: "梦" });
+    }
+  }
+
+  return [...tagMap.entries()].map(([tag, items]) => ({
+    params: { tag },
+    props: { tag, items: items.sort((a, b) => b.date.valueOf() - a.date.valueOf()) },
+  }));
+}
+
+const { tag, items } = Astro.props;
+---
+
+<Base title={`#${tag} · pova.cc`}>
+  <h1>#{tag}</h1>
+  <ul class="list">
+    {items.map((item) => (
+      <li>
+        <span class="type">{item.type}</span>
+        <a href={item.url}>{item.title}</a>
+        <time>{item.date.toLocaleDateString("zh-CN")}</time>
+      </li>
+    ))}
+  </ul>
+  <p style="margin-top:2rem;font-size:0.9rem;"><a href="/tags/">← 所有标签</a></p>
+  <style>
+    h1 { margin-bottom: 2rem; }
+    .list { list-style: none; padding: 0; }
+    .list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .type { color: var(--muted); font-size: 0.75rem; min-width: 2rem; }
+    .list a { color: var(--fg); flex: 1; }
+    .list a:hover { color: var(--accent); }
+    time { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+  </style>
+</Base>

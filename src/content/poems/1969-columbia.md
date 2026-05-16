@@ -1,6 +1,7 @@
 ---
 title: 1969，Columbia 录音室
 date: 2026-05-13
+tags: [moondog, music]
 ---
 
 1955年，Parker 死了

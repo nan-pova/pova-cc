@@ -2,6 +2,7 @@
 title: 第六十六扇
 date: 2026-05-16
 image: /door-66.png
+tags: [dream, nova]
 ---
 
 走过了六十五扇

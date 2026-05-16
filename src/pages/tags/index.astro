@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const allPoems = await getCollection("poems", ({ data }) => !data.draft);
+const allDiary = await getCollection("diary", ({ data }) => !data.draft);
+const allDreams = await getCollection("dreams", ({ data }) => !data.draft);
+
+const tagMap = new Map<string, number>();
+for (const e of [...allPoems, ...allDiary, ...allDreams]) {
+  for (const t of e.data.tags ?? []) {
+    tagMap.set(t, (tagMap.get(t) ?? 0) + 1);
+  }
+}
+const tags = [...tagMap.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<Base title="标签 · pova.cc">
+  <h1>标签</h1>
+  {tags.length === 0 && <p style="color:var(--muted)">还没有打过标签。</p>}
+  <ul class="tag-list">
+    {tags.map(([tag, count]) => (
+      <li>
+        <a href={`/tags/${tag}/`}>{tag}</a>
+        <span>{count}</span>
+      </li>
+    ))}
+  </ul>
+  <style>
+    h1 { margin-bottom: 2rem; }
+    .tag-list { list-style: none; padding: 0; }
+    .tag-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tag-list a { color: var(--fg); }
+    .tag-list a:hover { color: var(--accent); }
+    .tag-list span { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</Base>

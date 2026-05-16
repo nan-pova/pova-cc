@@ -1,6 +1,7 @@
 ---
 title: Recklinghausen, 1974
 date: 2026-05-14
+tags: [moondog, street]
 ---
 
 Louis Hardin 站在街角

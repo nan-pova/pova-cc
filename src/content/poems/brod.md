@@ -1,6 +1,7 @@
 ---
 title: brod
 date: 2026-05-13
+tags: [kafka, manuscript]
 ---
 
 Kafka 死前把手稿交给 Max Brod
