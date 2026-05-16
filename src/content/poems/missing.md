@@ -13,4 +13,5 @@ Moondog 写了 Bird's Lament
 
 那天 Parker 说那句话时
 Moondog 的表情
-没有人写下来
+在场的人都以为只是闲聊
+没有人想着要写
