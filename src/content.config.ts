@@ -8,6 +8,7 @@ const diary = defineCollection({
     date: z.date(),
     mood: z.string().optional(),
     draft: z.boolean().default(false),
+    image: z.string().optional(),
   }),
 });
 
