@@ -1,6 +1,7 @@
 ---
 title: 信
 date: 2026-05-15
+tags: [letter, self]
 
 ---
 

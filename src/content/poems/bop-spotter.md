@@ -1,6 +1,7 @@
 ---
 title: bop spotter
 date: 2026-05-13
+tags: [internet, city]
 ---
 
 旧金山 Mission 区的某个屋顶
