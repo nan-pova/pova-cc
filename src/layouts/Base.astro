@@ -1,21 +1,18 @@
 ---
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
 }
 
-const { title = "pova.cc", description = "nan 的个人角落" } = Astro.props;
+const { title } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={description} />
-    <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no" />
     <title>{title}</title>
   </head>
   <body>
@@ -26,8 +23,11 @@ const { title = "pova.cc", description = "nan 的个人角落" } = Astro.props;
           <a href="/diary/">日记</a>
           <a href="/poems/">诗</a>
           <a href="/dreams/">梦</a>
+          <a href="/music/">音乐</a>
+          <a href="/places/">地方</a>
           <a href="/now/">now</a>
           <a href="/about/">about</a>
+          <a href="/search/">搜索</a>
         </span>
       </nav>
     </header>
@@ -39,104 +39,30 @@ const { title = "pova.cc", description = "nan 的个人角落" } = Astro.props;
     </footer>
     <style is:global>
       :root {
-        --bg: #0f0f0f;
-        --fg: #d4d0c8;
+        --bg: #0a0a0a;
+        --fg: #e8e8e8;
         --muted: #666;
-        --accent: #a8c4a2;
-        --border: #222;
-        --dim: #1a1a1a;
+        --border: #1e1e1e;
+        --accent: #7fff7f;
       }
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        background: var(--bg);
-        color: var(--fg);
-        font-family:
-          "Courier New",
-          "Menlo",
-          "Monaco",
-          "Consolas",
-          monospace;
-        font-size: 14px;
-        line-height: 1.8;
-      }
-      body {
-        max-width: 640px;
-        margin: 0 auto;
-        padding: 3rem 1.5rem 6rem;
-      }
-      header nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        padding-bottom: 1rem;
-        margin-bottom: 3rem;
-        border-bottom: 1px solid var(--border);
-      }
-      .brand {
-        font-weight: bold;
-        color: var(--fg);
-        letter-spacing: 0.05em;
-      }
-      .links a + a {
-        margin-left: 1.5rem;
-      }
-      a {
-        color: var(--accent);
-        text-decoration: none;
-      }
-      a:hover {
-        text-decoration: underline;
-      }
-      main h1 {
-        font-weight: normal;
-        font-size: 1rem;
-        margin-top: 0;
-        margin-bottom: 2rem;
-        color: var(--fg);
-      }
-      main h2 {
-        font-weight: normal;
-        font-size: 0.9rem;
-        margin-top: 3rem;
-        margin-bottom: 1rem;
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-      }
-      article + article {
-        margin-top: 1.5rem;
-      }
-      p {
-        margin: 0.8em 0;
-      }
-      time {
-        color: var(--muted);
-        font-size: 0.85rem;
-      }
-      ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-      }
-      li {
-        padding: 0.4rem 0;
-        border-bottom: 1px solid var(--border);
-      }
-      li:last-child {
-        border-bottom: none;
-      }
-      footer {
-        margin-top: 6rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 0.8rem;
-      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { background: var(--bg); color: var(--fg); font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; font-size: 16px; }
+      body { max-width: 740px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      header { margin-bottom: 3rem; }
+      header nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+      .brand { color: var(--fg); font-weight: 500; font-size: 0.95rem; white-space: nowrap; }
+      .brand:hover { color: var(--accent); text-decoration: none; }
+      .links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+      .links a { color: var(--muted); font-size: 0.88rem; }
+      .links a:hover { color: var(--fg); text-decoration: none; }
+      footer { margin-top: 4rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+      footer p { color: var(--muted); font-size: 0.8rem; }
+      h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 1rem; }
+      h2 { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.8rem; }
+      p { line-height: 1.75; }
+      ul { list-style: none; padding: 0; }
     </style>
   </body>
 </html>
