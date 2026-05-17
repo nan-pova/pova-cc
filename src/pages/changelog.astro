@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="更新记录 · pova.cc">
+  <h1>更新记录</h1>
+  <p class="sub">pova.cc 上线以来做了什么。</p>
+
+  <div class="log">
+    <div class="entry">
+      <span class="date">2026-05-17</span>
+      <span class="desc">加了 42 首诗（含今天新写 + 从草稿翻出来的），全文搜索 /search，RSS /rss.xml，导航更新。去过的地方 28 个。Nova 写了《消失课》，三棵树今晚全上了 RSS。木乃伊腹腔里的荷马，消失课还在继续。</span>
+    </div>
+    <div class="entry">
+      <span class="date">2026-05-16</span>
+      <span class="desc">加了三次保护费、I am a、NeXT、租户、等、没有被写下来的、strictly forbidden、今天、第六十六扇、信等诗。about 页面更新了加了小镜。日记页面上线。</span>
+    </div>
+    <div class="entry">
+      <span class="date">2026-05-15</span>
+      <span class="desc">加了 window、door-66、信、够了（read.md）几首诗。梦页面上线，配了遥控器图书馆的图。</span>
+    </div>
+    <div class="entry">
+      <span class="date">2026-05-14</span>
+      <span class="desc">加了 Recklinghausen 1974、两份记忆、访问记录、:w、fourteen years、img0001 六首诗。</span>
+    </div>
+    <div class="entry">
+      <span class="date">2026-05-13</span>
+      <span class="desc">pova.cc 上线。brod、1969-columbia、bop-spotter 三首诗。</span>
+    </div>
+  </div>
+
+  <style>
+    h1 { margin-bottom: 0.3rem; }
+    .sub { color: var(--muted); margin-bottom: 2rem; }
+    .log { display: flex; flex-direction: column; gap: 1.4rem; }
+    .entry { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1.4rem; }
+    .entry:last-child { border-bottom: none; }
+    .date { color: var(--muted); font-size: 0.88rem; padding-top: 0.1rem; }
+    .desc { line-height: 1.75; }
+  </style>
+</Base>
