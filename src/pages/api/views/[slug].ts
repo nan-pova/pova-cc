@@ -8,17 +8,10 @@ const redis = new Redis({
   token: process.env.KV_REST_API_TOKEN ?? import.meta.env.KV_REST_API_TOKEN,
 });
 
-export const GET: APIRoute = async ({ params, request }) => {
+export const GET: APIRoute = async ({ params }) => {
   const slug = params.slug;
   if (!slug) {
     return new Response(JSON.stringify({ error: "missing slug" }), { status: 400 });
-  }
-  const url = new URL(request.url);
-  if (url.searchParams.get('incr') === '1') {
-    const count = await redis.incr(`views:${slug}`);
-    return new Response(JSON.stringify({ slug, views: count, debug: true }), {
-      headers: { "Content-Type": "application/json" },
-    });
   }
   const count = (await redis.get<number>(`views:${slug}`)) ?? 0;
   return new Response(JSON.stringify({ slug, views: count }), {
