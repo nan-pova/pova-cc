@@ -31,6 +31,17 @@ const { Content } = await render(entry);
       </figure>
     )}
     <Content />
+    <p class="views-count" id="views-count" style="font-size:0.75rem;color:var(--muted);margin-top:2rem;"></p>
+
+    <script define:vars={{ slug: entry.id }}>
+      fetch(`/api/views/${slug}`, { method: 'POST' })
+        .then(r => r.json())
+        .then(d => {
+          const el = document.getElementById('views-count');
+          if (el) el.textContent = d.views + ' 次读过';
+        })
+        .catch(() => {});
+    </script>
   </article>
 
   <nav class="poem-nav">
