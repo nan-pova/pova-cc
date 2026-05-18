@@ -1,0 +1,62 @@
+---
+/**
+ * 极简 layout for /nan 页 —— 不挂主导航 / footer，保留 pova.cc 主题色 + 字体。
+ * 知道 URL 才能访问；sitemap 不引用、主页不链接。
+ */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <footer class="bare-footer">
+      <span>nan · 2026</span>
+      <span class="dot">·</span>
+      <span>
+        Powered by <a href="https://www.live2d.com" target="_blank" rel="noopener">Live2D</a>
+        · 模型 Kei (Free License)
+      </span>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #0a0a0a;
+    color: #e8e8e8;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  }
+  main, .bare-main {
+    flex: 1;
+  }
+  .bare-footer {
+    padding: 1.5rem 2rem;
+    text-align: center;
+    color: #666;
+    font-size: 0.75rem;
+  }
+  .bare-footer a {
+    color: #888;
+  }
+  .bare-footer .dot {
+    margin: 0 0.4rem;
+  }
+</style>

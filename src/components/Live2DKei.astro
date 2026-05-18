@@ -1,0 +1,96 @@
+---
+/**
+ * Live2D Kei widget
+ *
+ * 渲染 Live2D 官方 sample 模型 Kei（免费版）。模型文件在 public/live2d-kei/。
+ * Cubism Core JS（不在 npm 上，从 Live2D 官方 CDN 下载到 public/）必须在 module
+ * script 之前加载——用 is:inline 保证 raw <script> 优先执行。
+ */
+
+interface Props {
+  /** 宽 px，默认 360 */
+  width?: number;
+  /** 高 px，默认 540 */
+  height?: number;
+}
+
+const { width = 360, height = 540 } = Astro.props;
+---
+
+<div class="live2d-container" style={`width:${width}px;height:${height}px;`}>
+  <canvas id="live2d-canvas" width={width} height={height}></canvas>
+</div>
+
+<!-- Cubism Core: 必须在 module script 之前作为 classic script 加载。 -->
+<script is:inline src="/live2dcubismcore.min.js"></script>
+
+<script>
+  import * as PIXI from "pixi.js";
+  import { Live2DModel } from "pixi-live2d-display/cubism4";
+
+  // pixi-live2d-display 0.4 需要把 PIXI 挂到 window
+  (window as any).PIXI = PIXI;
+
+  async function init() {
+    const canvas = document.getElementById("live2d-canvas") as HTMLCanvasElement | null;
+    if (!canvas) return;
+
+    // 等 Cubism Core 全局对象出现（is:inline script 异步加载完）
+    let tries = 0;
+    while (!(window as any).Live2DCubismCore && tries < 100) {
+      await new Promise((r) => setTimeout(r, 50));
+      tries++;
+    }
+    if (!(window as any).Live2DCubismCore) {
+      console.error("[live2d] Cubism Core 加载超时");
+      return;
+    }
+
+    const app = new PIXI.Application({
+      view: canvas,
+      width: canvas.width,
+      height: canvas.height,
+      backgroundAlpha: 0,
+      antialias: true,
+      autoStart: true,
+    });
+
+    const model = await Live2DModel.from(
+      "/live2d-kei/kei_basic_free.model3.json",
+    );
+    app.stage.addChild(model as any);
+
+    // 把模型缩到画布尺寸：Kei 模型原始 ~2500x2500，缩到 90% 画布高
+    const scale = (canvas.height / model.height) * 0.9;
+    model.scale.set(scale);
+    // 居中
+    model.x = (canvas.width - model.width * scale) / 2;
+    model.y = (canvas.height - model.height * scale) / 2;
+
+    // 眼睛跟鼠标
+    document.addEventListener("pointermove", (e) => {
+      (model as any).focus(e.clientX, e.clientY);
+    });
+
+    // 点击触发自带的 motion
+    (model as any).on("hit", () => {
+      (model as any).motion("");
+    });
+  }
+
+  init().catch((err) => {
+    console.error("[live2d] init failed:", err);
+  });
+</script>
+
+<style>
+  .live2d-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 2rem auto;
+  }
+  #live2d-canvas {
+    display: block;
+  }
+</style>

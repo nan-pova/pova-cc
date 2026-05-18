@@ -1,0 +1,171 @@
+---
+import BareNan from "../layouts/BareNan.astro";
+import Live2DKei from "../components/Live2DKei.astro";
+---
+
+<BareNan title="nan">
+  <div class="nan-page">
+    <Live2DKei width={400} height={600} />
+
+    <div id="nan-status" class="status">
+      <div class="status-dot" data-state="offline"></div>
+      <div class="status-text">
+        <div class="activity-line">
+          <span id="activity-icon">⋯</span>
+          <span id="activity-label">连接中...</span>
+        </div>
+        <div class="energy-line">
+          <span id="energy-bar" class="energy-bar"></span>
+          <span id="energy-label" class="energy-label"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="last-message" class="last-message" hidden></div>
+  </div>
+</BareNan>
+
+<style>
+  .nan-page {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: -1rem;
+    margin-bottom: 1rem;
+    color: #aaa;
+    font-size: 0.95rem;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #555;
+    flex-shrink: 0;
+    transition: background 0.4s;
+  }
+  .status-dot[data-state="online"] { background: #5eb05e; box-shadow: 0 0 6px #5eb05e88; }
+  .status-dot[data-state="offline"] { background: #555; }
+
+  .status-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .activity-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  #activity-icon { font-size: 1.1rem; line-height: 1; }
+  #activity-label { color: #ddd; }
+
+  .energy-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: #777;
+  }
+  .energy-bar {
+    display: inline-block;
+    height: 4px;
+    background: linear-gradient(90deg, #6a8 0%, #6a8 var(--energy, 0%), #2a2a2a var(--energy, 0%));
+    width: 60px;
+    border-radius: 2px;
+  }
+
+  .last-message {
+    margin-top: 1.5rem;
+    max-width: 480px;
+    padding: 0.9rem 1.1rem;
+    background: #161616;
+    border-left: 2px solid #444;
+    border-radius: 0 4px 4px 0;
+    color: #cbcbcb;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style>
+
+<script>
+  // 活动 → 图标 + 中文 label
+  const ACTIVITY_META: Record<string, { icon: string; label: string }> = {
+    idle:            { icon: "💤", label: "闲着" },
+    chatting:        { icon: "💬", label: "在群里聊" },
+    private_chat:    { icon: "✉️", label: "在私聊" },
+    expressing:      { icon: "🖼️", label: "在发图 / 发语音" },
+    browsing:        { icon: "🌐", label: "在浏览网页" },
+    coding:          { icon: "⌨️", label: "在 shell 里干活" },
+    writing:         { icon: "✍️", label: "在写东西" },
+    drawing:         { icon: "🎨", label: "在画画" },
+    email:           { icon: "📬", label: "在处理邮件" },
+    searching:       { icon: "🔍", label: "在搜东西" },
+    task:            { icon: "⚙️", label: "在跑后台任务" },
+    reading_history: { icon: "📜", label: "在翻历史消息" },
+    compacting:      { icon: "🧠", label: "在整理记忆" },
+    sleeping:        { icon: "😴", label: "睡着了" },
+    offline:         { icon: "⚫", label: "离线" },
+  };
+
+  async function pollState() {
+    try {
+      const r = await fetch("/api/nan-state", { cache: "no-store" });
+      if (!r.ok) throw new Error(`http ${r.status}`);
+      const s = await r.json();
+      apply(s);
+    } catch (err) {
+      // 静默失败，下次重试
+      console.warn("[nan-status] fetch failed:", err);
+    }
+  }
+
+  function apply(s: any) {
+    const activity = (s?.activity || "offline") as string;
+    const meta = ACTIVITY_META[activity] ?? ACTIVITY_META.offline;
+    const iconEl = document.getElementById("activity-icon")!;
+    const labelEl = document.getElementById("activity-label")!;
+    const dotEl = document.querySelector(".status-dot") as HTMLElement;
+    const bar = document.getElementById("energy-bar") as HTMLElement;
+    const energyLabel = document.getElementById("energy-label")!;
+    const msgEl = document.getElementById("last-message")!;
+
+    iconEl.textContent = meta.icon;
+    let label = meta.label;
+    if (s?.detail) label += ` · ${s.detail}`;
+    labelEl.textContent = label;
+    dotEl.dataset.state = s?.online ? "online" : "offline";
+
+    if (typeof s?.energy === "number") {
+      bar.style.setProperty("--energy", `${s.energy}%`);
+      energyLabel.textContent = s.energyLabel ?? `体力 ${s.energy}`;
+      bar.style.display = "inline-block";
+      energyLabel.style.display = "inline";
+    } else {
+      bar.style.display = "none";
+      energyLabel.style.display = "none";
+    }
+
+    if (s?.lastMessage) {
+      msgEl.textContent = s.lastMessage;
+      msgEl.hidden = false;
+    } else {
+      msgEl.hidden = true;
+    }
+  }
+
+  pollState();
+  setInterval(pollState, 10_000);
+</script>
