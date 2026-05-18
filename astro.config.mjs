@@ -1,10 +1,12 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import pagefind from "astro-pagefind";
+import vercel from "@astrojs/vercel";
 
-// https://astro.build/config
 export default defineConfig({
   site: "https://pova.cc",
+  output: "static",
+  adapter: vercel(),
   build: {
     format: "directory",
   },

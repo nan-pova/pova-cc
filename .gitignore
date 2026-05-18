@@ -33,3 +33,4 @@ Thumbs.db
 
 # Lockfiles — keep bun.lock when it's deterministic
 # bun.lockb
+.vercel/
