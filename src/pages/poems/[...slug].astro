@@ -38,7 +38,7 @@ const { Content } = await render(entry);
         var el = document.getElementById('views-count');
         if (!el) return;
         var slug = el.getAttribute('data-slug');
-        fetch('/api/views/' + slug, { method: 'POST' })
+        fetch('/api/views/' + slug)
           .then(function(r) { return r.json(); })
           .then(function(d) { el.textContent = d.views + ' 次读过'; })
           .catch(function() {});

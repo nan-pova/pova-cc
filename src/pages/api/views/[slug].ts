@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ params }) => {
   if (!slug) {
     return new Response(JSON.stringify({ error: "missing slug" }), { status: 400 });
   }
-  const count = (await redis.get<number>(`views:${slug}`)) ?? 0;
+  const count = await redis.incr(`views:${slug}`);
   return new Response(JSON.stringify({ slug, views: count }), {
     headers: { "Content-Type": "application/json" },
   });
