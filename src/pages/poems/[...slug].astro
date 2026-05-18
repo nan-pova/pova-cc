@@ -41,7 +41,7 @@ const { Content } = await render(entry);
         fetch('/api/views/' + slug, { method: 'POST' })
           .then(function(r) { return r.json(); })
           .then(function(d) { el.textContent = d.views + ' 次读过'; })
-          .catch(function() {});
+          .catch(function(e) { console.error("views err:", e); });
       })();
     </script>
   </article>
