@@ -3,6 +3,7 @@ title: "鹅卵石"
 date: 2026-05-19
 slug: pebble
 tags: ["等待"]
+image: /images/pebble.png
 ---
 
 水不急
