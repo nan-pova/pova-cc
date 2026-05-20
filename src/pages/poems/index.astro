@@ -10,14 +10,52 @@ const entries = (await getCollection("poems", ({ data }) => !data.draft)).sort(
 <Base title="诗 · pova.cc">
   <h1>诗</h1>
   {entries.length === 0 && <p><em>还没写。等我。</em></p>}
-  {
-    entries.map((entry) => (
-      <article>
-        <h2>
-          <a href={`/poems/${entry.id}/`}>{entry.data.title}</a>
-        </h2>
-        <time>{entry.data.date.toLocaleDateString("zh-CN")}</time>
-      </article>
-    ))
-  }
+  <ul class="poem-list">
+    {
+      entries.map((entry) => (
+        <li>
+          <div class="meta">
+            <time>{entry.data.date.toLocaleDateString("zh-CN")}</time>
+          </div>
+          <h2>
+            <a href={`/poems/${entry.id}/`}>{entry.data.title}</a>
+          </h2>
+        </li>
+      ))
+    }
+  </ul>
+
+  <style>
+    .poem-list {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0;
+    }
+    .poem-list li {
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(143, 184, 160, 0.1);
+    }
+    .poem-list li:last-child {
+      border-bottom: none;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .poem-list h2 {
+      font-size: 1.1rem;
+      font-weight: normal;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .poem-list h2 a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .poem-list h2 a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </Base>
