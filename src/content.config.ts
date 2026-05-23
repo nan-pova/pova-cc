@@ -35,4 +35,15 @@ const dreams = defineCollection({
   }),
 });
 
-export const collections = { diary, poems, dreams };
+const prose = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/prose" }),
+  schema: z.object({
+    title: z.string(),
+    date: z.date(),
+    draft: z.boolean().default(false),
+    image: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+  }),
+});
+
+export const collections = { diary, poems, dreams, prose };

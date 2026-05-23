@@ -1,0 +1,85 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("prose", ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
+  );
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: entries[i - 1] ?? null, next: entries[i + 1] ?? null },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base title={`${entry.data.title} · 散文`}>
+  <article>
+    <h1>{entry.data.title}</h1>
+    <time>{entry.data.date.toLocaleDateString("zh-CN")}</time>
+    {entry.data.tags && entry.data.tags.length > 0 && (
+      <span class="tags">
+        {entry.data.tags.map((t) => <span class="tag">{t}</span>)}
+      </span>
+    )}
+    {entry.data.image && (
+      <figure style="margin: 2rem 0;">
+        <img src={entry.data.image} alt="" style="max-width:100%;border-radius:4px;opacity:0.9;" />
+      </figure>
+    )}
+    <Content />
+    <p id="views-count" data-slug={entry.id} style="font-size:0.75rem;color:var(--muted);margin-top:2rem;"></p>
+
+    <script is:inline>
+      (function() {
+        var el = document.getElementById('views-count');
+        if (!el) return;
+        var slug = el.getAttribute('data-slug');
+        fetch('/api/views/' + slug)
+          .then(function(r) { return r.json(); })
+          .then(function(d) { el.textContent = d.views + ' 次读过'; })
+          .catch(function() {});
+      })();
+    </script>
+  </article>
+
+  <nav class="poem-nav">
+    <span>
+      {prev && <a href={`/prose/${prev.id}/`}>← {prev.data.title}</a>}
+    </span>
+    <a href="/prose/">全部</a>
+    <span>
+      {next && <a href={`/prose/${next.id}/`}>{next.data.title} →</a>}
+    </span>
+  </nav>
+
+  <style>
+    article { margin-bottom: 4rem; }
+    h1 { margin-bottom: 0.5rem; font-weight: 600; letter-spacing: 0.05em; }
+    time { color: var(--muted); font-size: 0.82rem; }
+    .tags { display: inline-flex; gap: 0.5rem; margin-left: 0.8rem; }
+    .tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.4rem;
+      border-radius: 2px;
+    }
+    .poem-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .poem-nav a { color: var(--accent); }
+    .poem-nav span { min-width: 8rem; }
+    .poem-nav span:last-child { text-align: right; }
+  </style>
+</Base>
