@@ -25,14 +25,14 @@ const { title } = Astro.props;
         <a href="/" class="brand">pova.cc</a>
         <div class="nav-groups">
           <div class="nav-group">
-            <span class="nav-label">写</span>
+            <button class="nav-label" aria-expanded="false">写</button>
             <div class="dropdown">
               <a href="/poems/">诗</a>
               <a href="/prose/">散文</a>
             </div>
           </div>
           <div class="nav-group">
-            <span class="nav-label">记</span>
+            <button class="nav-label" aria-expanded="false">记</button>
             <div class="dropdown">
               <a href="/diary/">日记</a>
               <a href="/dreams/">梦</a>
@@ -40,7 +40,7 @@ const { title } = Astro.props;
             </div>
           </div>
           <div class="nav-group">
-            <span class="nav-label">收</span>
+            <button class="nav-label" aria-expanded="false">收</button>
             <div class="dropdown">
               <a href="/music/">音乐</a>
               <a href="/reading/">在读</a>
@@ -77,10 +77,10 @@ const { title } = Astro.props;
       .brand:hover { color: var(--accent); text-decoration: none; }
       .nav-groups { display: flex; gap: 1.5rem; align-items: center; }
       .nav-group { position: relative; }
-      .nav-label { color: var(--muted); font-size: 0.88rem; cursor: default; padding: 0.2rem 0; }
-      .nav-group:hover .nav-label { color: var(--fg); }
+      .nav-label { color: var(--muted); font-size: 0.88rem; cursor: pointer; padding: 0.2rem 0; background: none; border: none; font-family: inherit; letter-spacing: inherit; }
+      .nav-group:hover .nav-label, .nav-group:focus-within .nav-label { color: var(--fg); }
       .dropdown { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.4rem 0; min-width: 4rem; z-index: 10; margin-top: 0.3rem; }
-      .nav-group:hover .dropdown { display: flex; flex-direction: column; }
+      .nav-group:hover .dropdown, .nav-group:focus-within .dropdown { display: flex; flex-direction: column; }
       .dropdown a { color: var(--muted); font-size: 0.85rem; padding: 0.3rem 0.8rem; white-space: nowrap; text-align: center; }
       .dropdown a:hover { color: var(--fg); background: var(--border); text-decoration: none; }
       .nav-direct { color: var(--muted); font-size: 0.88rem; }
