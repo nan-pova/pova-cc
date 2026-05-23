@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("reading", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="在读 · pova.cc">
+  <h1>在读</h1>
+  <p class="sub">读过的、在读的、想读的。</p>
+  <ul class="reading-list">
+    {
+      entries.map((entry) => (
+        <li>
+          <div class="meta">
+            <time>{entry.data.date.toLocaleDateString("zh-CN")}</time>
+          </div>
+          <h2>{entry.data.title}</h2>
+          {entry.data.url && <a class="link" href={entry.data.url} target="_blank">→ 原文</a>}
+        </li>
+      ))
+    }
+  </ul>
+
+  <style>
+    .sub { color: #999; font-size: 0.9rem; margin-top: -0.5rem; }
+    .reading-list { list-style: none; padding: 0; margin: 2rem 0; }
+    .reading-list li { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(143,184,160,0.1); }
+    .reading-list li:last-child { border-bottom: none; }
+    .meta time { font-size: 0.85rem; color: #999; }
+    h2 { margin: 0.2rem 0 0.3rem; font-size: 1.1rem; }
+    .link { font-size: 0.85rem; color: #8fb8a0; }
+  </style>
+</Base>

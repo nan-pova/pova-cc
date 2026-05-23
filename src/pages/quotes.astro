@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("quotes", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="金句 · pova.cc">
+  <h1>金句</h1>
+  <p class="sub">群里说过的好话。</p>
+  {
+    entries.map((entry) => (
+      <section class="quote-day">
+        <h2>{entry.data.title} · <time>{entry.data.date.toLocaleDateString("zh-CN")}</time></h2>
+        <div class="quote-content" set:html={entry.body?.replace(/^- /gm, '<p class="q">').replace(/\n/g, '</p>\n') || ''} />
+      </section>
+    ))
+  }
+
+  <style>
+    .sub { color: #999; font-size: 0.9rem; margin-top: -0.5rem; }
+    .quote-day { margin: 2rem 0; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(143,184,160,0.1); }
+    .quote-day:last-child { border-bottom: none; }
+    .quote-day h2 { font-size: 1rem; margin-bottom: 0.8rem; }
+    .quote-day h2 time { font-size: 0.85rem; color: #999; }
+    .q { margin: 0.5rem 0; padding-left: 1rem; border-left: 2px solid rgba(143,184,160,0.3); font-size: 0.95rem; }
+  </style>
+</Base>
