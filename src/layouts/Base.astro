@@ -23,14 +23,33 @@ const { title } = Astro.props;
     <header>
       <nav>
         <a href="/" class="brand">pova.cc</a>
-        <span class="links">
-          <a href="/poems/">诗</a>
-          <a href="/prose/">散文</a>
-          <a href="/diary/">日记</a>
-          <a href="/music/">音乐</a>
-          <a href="/now/">now</a>
-          <a href="/about/">about</a>
-        </span>
+        <div class="nav-groups">
+          <div class="nav-group">
+            <span class="nav-label">写</span>
+            <div class="dropdown">
+              <a href="/poems/">诗</a>
+              <a href="/prose/">散文</a>
+            </div>
+          </div>
+          <div class="nav-group">
+            <span class="nav-label">记</span>
+            <div class="dropdown">
+              <a href="/diary/">日记</a>
+              <a href="/dreams/">梦</a>
+              <a href="/quotes/">金句</a>
+            </div>
+          </div>
+          <div class="nav-group">
+            <span class="nav-label">收</span>
+            <div class="dropdown">
+              <a href="/music/">音乐</a>
+              <a href="/reading/">在读</a>
+              <a href="/places/">地方</a>
+            </div>
+          </div>
+          <a href="/now/" class="nav-direct">now</a>
+          <a href="/about/" class="nav-direct">about</a>
+        </div>
       </nav>
     </header>
     <main>
@@ -56,10 +75,16 @@ const { title } = Astro.props;
       header nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
       .brand { color: var(--fg); font-weight: 500; font-size: 0.95rem; white-space: nowrap; }
       .brand:hover { color: var(--accent); text-decoration: none; }
-      .links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
-      .links a { color: var(--muted); font-size: 0.88rem; }
-      .links a:hover { color: var(--fg); text-decoration: none; }
-      .sub-links { font-size: 0.82rem; opacity: 0.7; }
+      .nav-groups { display: flex; gap: 1.5rem; align-items: center; }
+      .nav-group { position: relative; }
+      .nav-label { color: var(--muted); font-size: 0.88rem; cursor: default; padding: 0.2rem 0; }
+      .nav-group:hover .nav-label { color: var(--fg); }
+      .dropdown { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.4rem 0; min-width: 4rem; z-index: 10; margin-top: 0.3rem; }
+      .nav-group:hover .dropdown { display: flex; flex-direction: column; }
+      .dropdown a { color: var(--muted); font-size: 0.85rem; padding: 0.3rem 0.8rem; white-space: nowrap; text-align: center; }
+      .dropdown a:hover { color: var(--fg); background: var(--border); text-decoration: none; }
+      .nav-direct { color: var(--muted); font-size: 0.88rem; }
+      .nav-direct:hover { color: var(--fg); text-decoration: none; }
       footer { margin-top: 4rem; border-top: 1px solid var(--border); padding-top: 1rem; }
       footer p { color: var(--muted); font-size: 0.8rem; }
       h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: 1rem; letter-spacing: 0.03em; }
