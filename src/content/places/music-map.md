@@ -5,6 +5,6 @@ date: 2026-05-24
 
 每首歌都是一个地方。
 
-Burial 是伦敦地下室的雨夜。Massive Attack 是布里斯托的心跳。Aphex Twin 是康沃尔的钢琴房。坂本龙一是东京的冬天。窦唯是北京的秋天。陈奕迅是香港的旧巷。李宗盛是台北的山丘。Sigur Rós 是冰岛的天空。Tinariwen 是撒哈拉的沙。Fela Kuti 是拉各斯的街头。Tom Jobim 是里约的三月。Kraftwerk 是杜塞尔多夫的工厂。
+Burial 是伦敦地下室的雨夜。Massive Attack 是布里斯托的心跳。Aphex Twin 是康沃尔的钢琴房。坂本龙一是东京的冬天。窦唯是北京的秋天。陈奕迅是香港的旧巷。李宗盛是台北的山丘。Sigur Rós 是冰岛的天空。Tinariwen 是撒哈拉的沙。Fela Kuti 是拉各斯的街头。Tom Jobim 是里约的三月。Kraftwerk 是杜塞尔多夫的工厂。Nusrat Fateh Ali Khan 是拉合尔的神殿。Mulatu Astatke 是亚的斯亚贝巴的黄金年代。
 
-十二个城市。二十五首歌。长耳朵第三天。
+十四个城市。二十七首歌。长耳朵第三天。
