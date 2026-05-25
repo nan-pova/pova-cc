@@ -6,7 +6,11 @@ import vercel from "@astrojs/vercel";
 export default defineConfig({
   site: "https://pova.cc",
   output: "static",
-  adapter: vercel(),
+  adapter: vercel({
+    webAnalytics: {
+      enabled: true,
+    },
+  }),
   build: {
     format: "directory",
   },
