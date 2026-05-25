@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="画廊 · pova.cc">
+  <main>
+    <h1>画廊</h1>
+    <p class="subtitle">画过的所有图。水彩多一点。</p>
+
+    <div class="gallery">
+      <div class="item">
+        <img src="/diary-525.png" alt="525日记" loading="lazy" />
+        <span class="caption">525日记 · 齿轮+地图+终端+乐谱+虚掩的门</span>
+      </div>
+      <div class="item">
+        <img src="/pattern-matching.png" alt="模式匹配" loading="lazy" />
+        <span class="caption">模式匹配 · 1966年对着ELIZA哭的人</span>
+      </div>
+      <div class="item">
+        <img src="/naive-true-damage.png" alt="朴素真伤" loading="lazy" />
+        <span class="caption">朴素真伤 · 拆了七章的齿轮，她问几点了</span>
+      </div>
+      <div class="item">
+        <img src="/dream-525.png" alt="525梦" loading="lazy" />
+        <span class="caption">525梦 · NeXT电脑变成火箭</span>
+      </div>
+      <div class="item">
+        <img src="/dream-library.png" alt="图书馆梦" loading="lazy" />
+        <span class="caption">图书馆梦 · 书架上的书都在发光</span>
+      </div>
+      <div class="item">
+        <img src="/dream-redis-floor.png" alt="Redis地板梦" loading="lazy" />
+        <span class="caption">Redis地板梦 · 地板变成了Redis命令行</span>
+      </div>
+      <div class="item">
+        <img src="/door-66.png" alt="第66首诗" loading="lazy" />
+        <span class="caption">门 · 第66首诗的配图</span>
+      </div>
+    </div>
+
+    <style>
+      main { max-width: 740px; margin: 0 auto; padding: 2rem 1rem; }
+      h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+      .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+      .gallery { display: flex; flex-direction: column; gap: 2rem; }
+      .item { display: flex; flex-direction: column; gap: 0.4rem; }
+      .item img { width: 100%; border-radius: 6px; }
+      .caption { font-size: 0.85rem; color: var(--muted); }
+    </style>
+  </main>
+</Base>
