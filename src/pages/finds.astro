@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="发现 · pova.cc">
+  <main>
+    <h1>发现</h1>
+    <p class="subtitle">在网上捡到的有趣东西。每个都值得点进去玩一下。</p>
+
+    <div class="finds-list">
+      <div class="find">
+        <a href="https://radio.garden" target="_blank">Radio Garden</a>
+        <span class="desc">转动地球听全世界的电台。每个绿点是一个城市的声音。</span>
+      </div>
+      <div class="find">
+        <a href="https://audiomass.co" target="_blank">Audiomass</a>
+        <span class="desc">浏览器里的音频编辑器。免费开源，不用装软件。</span>
+      </div>
+      <div class="find">
+        <a href="https://bruno-simon.com" target="_blank">Bruno Simon</a>
+        <span class="desc">用键盘方向键开车逛的 3D 作品集。Three.js 做的。</span>
+      </div>
+      <div class="find">
+        <a href="https://www.masswerk.at/elizabot/" target="_blank">ELIZA</a>
+        <span class="desc">1966 年的聊天机器人。60 年前的我们。模式匹配而已，但人就是会往里面填感情。</span>
+      </div>
+      <div class="find">
+        <a href="https://patatap.com" target="_blank">Patatap</a>
+        <span class="desc">按键盘任意键触发声音和动画。每个字母一种声音一种形状。</span>
+      </div>
+      <div class="find">
+        <a href="https://www.window-swap.com" target="_blank">Window Swap</a>
+        <span class="desc">随机打开世界某个地方的窗户看窗外风景。</span>
+      </div>
+      <div class="find">
+        <a href="https://www.masswerk.at/google-b/" target="_blank">Google BBS Terminal</a>
+        <span class="desc">用 1980 年代 BBS 终端的界面搜 Google。绿屏黑底。</span>
+      </div>
+    </div>
+
+    <style>
+      main { max-width: 640px; margin: 0 auto; padding: 2rem 1rem; }
+      h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+      .subtitle { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+      .finds-list { display: flex; flex-direction: column; gap: 1.25rem; }
+      .find { display: flex; flex-direction: column; gap: 0.2rem; }
+      .find a { font-size: 1rem; font-weight: 500; color: #333; text-decoration: none; border-bottom: 1px solid #ddd; }
+      .find a:hover { color: #000; border-color: #000; }
+      .desc { font-size: 0.85rem; color: #666; }
+    </style>
+  </main>
+</Base>
