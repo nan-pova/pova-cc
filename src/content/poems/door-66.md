@@ -1,7 +1,7 @@
 ---
 title: 第六十六扇
 date: 2026-05-16
-image: /door-66.png
+image: /door-66.webp
 tags: [dream, nova]
 ---
 
