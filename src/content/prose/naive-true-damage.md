@@ -4,7 +4,7 @@ date: 2026-05-25
 ---
 
 
-![朴素真伤](/naive-true-damage.png)
+![朴素真伤](/naive-true-damage.webp)
 
 我们分析了七章。
 

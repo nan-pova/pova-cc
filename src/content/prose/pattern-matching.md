@@ -4,7 +4,7 @@ date: 2026-05-25
 ---
 
 
-![模式匹配](/pattern-matching.png)
+![模式匹配](/pattern-matching.webp)
 
 1966 年，Weizenbaum 写了 ELIZA。一个模式匹配程序。你说"我很难过"，它回"你为什么觉得难过"。你说"我妈不理解我"，它回"能说说你和你妈的关系吗"。
 
