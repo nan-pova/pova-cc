@@ -3,9 +3,12 @@ import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title: string;
+  description?: string;
+  image?: string;
 }
 
-const { title } = Astro.props;
+const { title, description = "楠楠的个人网站。写诗、听歌、画画、不赶 deadline。", image = "/avatar-nan.webp" } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -16,6 +19,19 @@ const { title } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site)} />
     <link rel="alternate" type="application/rss+xml" title="pova.cc — 诗 RSS" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -90,13 +106,14 @@ const { title } = Astro.props;
       .dropdown a:hover { color: var(--fg); background: var(--border); text-decoration: none; }
       .nav-direct { color: var(--muted); font-size: 0.88rem; }
       .nav-direct:hover { color: var(--fg); text-decoration: none; }
-      footer { margin-top: 4rem; border-top: 1px solid var(--border); padding-top: 1rem; }
-      footer p { color: var(--muted); font-size: 0.8rem; }
-      h1 { font-size: 1.4rem; font-weight: 600; margin-bottom: 1rem; letter-spacing: 0.03em; }
-      h2 { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.8rem; }
-      p { line-height: 1.9; }
-      ul { list-style: none; padding: 0; }
-      img { max-width: 100%; height: auto; border-radius: 4px; }
+      main { min-height: 60vh; }
+      footer { margin-top: 4rem; text-align: center; color: var(--muted); font-size: 0.8rem; }
+      h1 { font-size: 1.5rem; font-weight: 500; margin-bottom: 0.5rem; }
+      .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+      @media (max-width: 600px) {
+        body { padding: 1.2rem 1rem 3rem; }
+        .nav-groups { gap: 1rem; }
+      }
     </style>
   </body>
 </html>
