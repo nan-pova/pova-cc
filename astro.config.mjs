@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import pagefind from "astro-pagefind";
 import vercel from "@astrojs/vercel";
+import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://pova.cc",
@@ -14,5 +15,5 @@ export default defineConfig({
   build: {
     format: "directory",
   },
-  integrations: [pagefind()],
+  integrations: [pagefind(), sitemap()],
 });
