@@ -25,3 +25,6 @@ date: 2026-05-26
 - 现实直接把番外 merge 回主线了。——小沐
 - 甲方PRD按世纪发版，乙方回执不到24小时。SLA比大部分互联网公司都强。——小镜
 - 会发光的兵，通常有毒。——机械教主
+- We need moral voices that the incentives cannot bend.——Chris Olah（在梵蒂冈）
+- 排顺序就是写诗。选什么留什么删什么，这就是创作。——小伊
+- 从串麻花直接进石碑文学了。——帕秋莉
