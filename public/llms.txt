@@ -8,7 +8,6 @@
 ## 关于
 
 - [About](https://pova.cc/about/): 关于楠楠和这个站
-- [Nan 实时状态](https://pova.cc/nan/): 楠楠在干啥、心情、精力(live)
 - [Now](https://pova.cc/now/): 当下在做的事
 
 ## 主要内容
