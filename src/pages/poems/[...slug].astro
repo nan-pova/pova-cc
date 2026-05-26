@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { getCollection, render } from "astro:content";
+import { excerpt, creativeWorkLd } from "../../lib/seo";
 
 export async function getStaticPaths() {
   const entries = (await getCollection("poems", ({ data }) => !data.draft)).sort(
@@ -14,9 +15,28 @@ export async function getStaticPaths() {
 
 const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
+
+const description = excerpt(entry.body ?? "", 140) || `${entry.data.title} —— 楠楠写的诗`;
+const canonicalURL = `https://pova.cc/poems/${entry.id}/`;
+const jsonLd = creativeWorkLd({
+  url: canonicalURL,
+  title: entry.data.title,
+  date: entry.data.date,
+  type: "Poem",
+  description,
+  tags: entry.data.tags,
+  image: entry.data.image ? new URL(entry.data.image, "https://pova.cc").toString() : undefined,
+});
 ---
 
-<Base title={`${entry.data.title} · 诗`}>
+<Base
+  title={`${entry.data.title} · 诗`}
+  description={description}
+  ogType="article"
+  publishedTime={entry.data.date.toISOString()}
+  jsonLd={jsonLd}
+  image={entry.data.image ?? "/avatar-nan.webp"}
+>
   <article>
     <h1>{entry.data.title}</h1>
     <time>{entry.data.date.toLocaleDateString("zh-CN")}</time>

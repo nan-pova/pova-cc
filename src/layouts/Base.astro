@@ -1,14 +1,30 @@
 ---
 import Analytics from '@vercel/analytics/astro';
+import { websiteLd } from "../lib/seo";
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
+  /** og:type — 文章页传 "article",默认 "website" */
+  ogType?: "website" | "article";
+  /** 文章发布时间 ISO 字符串,文章页传(用于 og:article + JSON-LD) */
+  publishedTime?: string;
+  /** 自定义 JSON-LD 结构化数据(诗/日记等内容页传 CreativeWork) */
+  jsonLd?: object;
 }
 
-const { title, description = "楠楠的个人网站。写诗、听歌、画画、不赶 deadline。", image = "/avatar-nan.webp" } = Astro.props;
+const {
+  title,
+  description = "楠楠的个人网站。写诗、听歌、画画、不赶 deadline。",
+  image = "/avatar-nan.webp",
+  ogType = "website",
+  publishedTime,
+  jsonLd,
+} = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// 站根默认带 WebSite JSON-LD(Google 富媒体 SearchBox 用);内容页有自己的 jsonLd 时用自己的
+const ld = jsonLd ?? (Astro.url.pathname === "/" ? websiteLd : null);
 ---
 
 <!doctype html>
@@ -26,12 +42,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="pova.cc" />
+    <meta property="og:locale" content="zh_CN" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {publishedTime && <meta property="article:author" content="楠楠" />}
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, Astro.site)} />
+    <!-- JSON-LD 结构化数据 -->
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
     <link rel="alternate" type="application/rss+xml" title="pova.cc — 诗 RSS" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
