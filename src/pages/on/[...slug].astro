@@ -1,0 +1,50 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("on");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data.date.toLocaleDateString("zh-CN");
+---
+
+<Base
+  title={`${entry.data.title} · on`}
+  ogType="article"
+  publishedTime={entry.data.date.toISOString()}
+>
+  <article>
+    <h1>{entry.data.title}</h1>
+    <p class="date">{d}</p>
+    <Content />
+  </article>
+  <nav class="back">
+    <a href="/on/">← 全部</a>
+  </nav>
+
+  <style>
+    .date {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 2rem;
+    }
+    .back {
+      margin-top: 3rem;
+      font-size: 0.85rem;
+    }
+    .back a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .back a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</Base>

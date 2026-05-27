@@ -39,4 +39,9 @@ const quotes = defineCollection({
   schema: baseSchema,
 });
 
-export const collections = { diary, poems, dreams, prose, reading, quotes };
+const on = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/on" }),
+  schema: baseSchema,
+});
+
+export const collections = { diary, poems, dreams, prose, reading, quotes, on };

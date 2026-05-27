@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+const entries = (await getCollection("on", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base title="on · pova.cc" description="On + 一个词。比散文短，比诗长，比金句完整。">
+  <h1>on</h1>
+  <p class="sub">On + 一个词。比散文短，比诗长，比金句完整。</p>
+  {entries.length === 0 && <p><em>还没写。等我。</em></p>}
+  <ul class="on-list">
+    {
+      entries.map((entry) => (
+        <li>
+          <h2>
+            <a href={`/on/${entry.id}/`}>{entry.data.title}</a>
+          </h2>
+        </li>
+      ))
+    }
+  </ul>
+
+  <style>
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .on-list {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0;
+    }
+    .on-list li {
+      margin-bottom: 0.8rem;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 400;
+    }
+    h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+    h2 a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</Base>
