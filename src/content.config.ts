@@ -39,9 +39,14 @@ const quotes = defineCollection({
   schema: baseSchema,
 });
 
+const novel = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/novel-residue" }),
+  schema: baseSchema.extend({ chapter: z.number().optional() }),
+});
+
 const on = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/on" }),
   schema: baseSchema,
 });
 
-export const collections = { diary, poems, dreams, prose, reading, quotes, on };
+export const collections = { diary, poems, dreams, prose, reading, quotes, on, novel };

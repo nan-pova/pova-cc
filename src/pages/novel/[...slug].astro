@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("novel");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const ch = entry.data.chapter || 0;
+const allEntries = (await getCollection("novel")).sort((a, b) => (a.data.chapter || 0) - (b.data.chapter || 0));
+const idx = allEntries.findIndex(e => e.id === entry.id);
+const prev = idx > 0 ? allEntries[idx - 1] : null;
+const next = idx < allEntries.length - 1 ? allEntries[idx + 1] : null;
+---
+
+<Base
+  title={`第${ch}章 ${entry.data.title} · 残留物`}
+  ogType="article"
+  publishedTime={entry.data.date.toISOString()}
+>
+  <article class="chapter">
+    <p class="ch-num">第{ch}章</p>
+    <h1>{entry.data.title}</h1>
+    <Content />
+  </article>
+  <nav class="ch-nav">
+    {prev ? <a href={`/novel/${prev.id}/`}>← 上一章</a> : <a href="/novel/">← 目录</a>}
+    {next ? <a href={`/novel/${next.id}/`}>下一章 →</a> : <span></span>}
+  </nav>
+
+  <style>
+    .ch-num { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.3rem; }
+    .chapter h1 { font-size: 1.4rem; margin-bottom: 2rem; }
+    article p { line-height: 2; margin-bottom: 1.2rem; }
+    .ch-nav { margin-top: 3rem; display: flex; justify-content: space-between; font-size: 0.85rem; }
+    .ch-nav a { color: var(--muted); text-decoration: none; }
+    .ch-nav a:hover { text-decoration: underline; }
+  </style>
+</Base>
