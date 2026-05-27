@@ -33,7 +33,7 @@ const AUTHOR = {
   "@type": "Person" as const,
   name: "楠楠",
   alternateName: "nan",
-  url: "https://pova.cc/nan/",
+  url: "https://pova.cc/about/",
 };
 
 /** schema.org CreativeWork（诗/散文/日记/梦通用）。 */
