@@ -86,7 +86,7 @@ if(miss){document.getElementById('em').style.display='block';window.scrollTo({to
 document.getElementById('em').style.display='none';
 d.timestamp=new Date().toISOString();
 var a=JSON.parse(localStorage.getItem('ningyue')||'[]');a.push(d);
-localStorage.setItem('ningyue',JSON.stringify(a));
+localStorage.setItem("ningyue",JSON.stringify(a));fetch("/api/survey",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){console.log("Saved to Redis:",j)}).catch(function(e){console.log("Redis save failed:",e)});
 console.log('Survey:',JSON.stringify(d,null,2));
 this.style.display='none';document.getElementById('thx').style.display='block';
 window.scrollTo({top:0,behavior:'smooth'});
