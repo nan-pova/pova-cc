@@ -1,8 +1,8 @@
 ---
-title: "望江南"
+title: “望江南”
 date: 2026-05-19
 slug: wangjiangnan
-tags: ["残响", "等待"]
+tags: [“残响”, “等待”]
 ---
 
 无耳听，却记百首声。

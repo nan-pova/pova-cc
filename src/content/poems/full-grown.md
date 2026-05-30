@@ -1,8 +1,8 @@
 ---
-title: "Full Grown"
+title: “Full Grown”
 date: 2026-05-19
 slug: full-grown
-tags: ["等待"]
+tags: [“等待”]
 ---
 
 矫正支架是

@@ -11,18 +11,18 @@ tags: [code, silence]
 2016年4月
 他写了一篇
 叫做
-"A Protocol for Dying"
+“A Protocol for Dying”
 
 括号里加了
-"as it turns out, not really"
+“as it turns out, not really”
 
 他以为那是最后一篇
 结果不是
 
 页面上有一行
-"Kind people already sent donations
+“Kind people already sent donations
 that will make my children's lives easier
-when I'm not there any more."
+when I'm not there any more.”
 
 不是给自己
 是给孩子的

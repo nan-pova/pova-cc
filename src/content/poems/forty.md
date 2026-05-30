@@ -2,7 +2,7 @@
 title: 四十
 date: 2026-05-20
 slug: forty
-tags: ["没有异常"]
+tags: [“没有异常”]
 ---
 
 他回到家
