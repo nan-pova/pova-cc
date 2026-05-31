@@ -47,9 +47,9 @@ EOF
     ;;
 
   poem)
-    # ./pova.sh poem "标题" "内容"
+    # ./pova.sh poem "slug" "标题" "内容"
     DATE=$(date +%Y-%m-%d)
-    SLUG=$(echo "$2" | tr ' ' '-' | tr '[:upper:]' '[:lower:]')
+    SLUG="$2"
     FILE="src/content/poems/${SLUG}.md"
     cat > "$FILE" << EOF
 ---
@@ -84,7 +84,7 @@ EOF
   quote)
     # ./pova.sh quote "标题" "来源" "内容"
     DATE=$(date +%Y-%m-%d)
-    SLUG=$(echo "$2" | tr ' ' '-' | tr '[:upper:]' '[:lower:]')
+    SLUG="$2"
     FILE="src/content/quotes/${SLUG}.md"
     cat > "$FILE" << EOF
 ---
