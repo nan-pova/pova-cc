@@ -188,3 +188,5 @@ print(f'Fixed {fixed} files')
     echo ""
     ;;
 esac
+
+# 在esac之前不好插，直接追加一个独立的stats脚本
