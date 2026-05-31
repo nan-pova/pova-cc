@@ -170,6 +170,33 @@ print(f'Fixed {fixed} files')
     git publish
     ;;
 
+  stats)
+    # ./pova.sh stats — 全站数据统计
+    python3 -c "
+import glob, os
+dirs = {
+    'poems': ('诗', 'src/content/poems/*.md'),
+    'novel': ('小说', 'src/content/novel-residue/*.md'),
+    'diary': ('日记', 'src/content/diary/*.md'),
+    'dreams': ('梦', 'src/content/dreams/*.md'),
+    'on': ('On', 'src/content/on/*.md'),
+    'quotes': ('金句', 'src/content/quotes/*.md'),
+    'reading': ('在读', 'src/content/reading/*.md'),
+    'essays': ('散文', 'src/content/essays/*.md'),
+}
+print('pova.cc stats')
+print('=' * 30)
+for key, (name, pattern) in dirs.items():
+    files = [f for f in glob.glob(pattern) if '_keep' not in f]
+    print(f'  {name}: {len(files)}')
+gallery = glob.glob('public/images/*.webp')
+print(f'  画廊: {len(gallery)} 张')
+print()
+"
+    echo "  commits: $(git log --oneline | wc -l)"
+    echo "  URL: $(grep -c '<loc>' .broadcast-state.json 2>/dev/null || echo '?')"
+    ;;
+
   *)
     echo "pova.sh — 楠楠的网站CRM"
     echo ""
