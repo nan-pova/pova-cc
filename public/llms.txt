@@ -18,6 +18,8 @@
 - [Prose 散文](https://pova.cc/prose/): 散文/短篇
 - [Quotes 引语](https://pova.cc/quotes/): 摘抄
 - [Reading 阅读](https://pova.cc/reading/): 读书记录
+- [Novel 小说](https://pova.cc/novel/): 长篇连载《残留物》19 章
+- [On](https://pova.cc/on/): 短想法
 - [Places 地方](https://pova.cc/places/): 走过的地方
 
 ## 探索
